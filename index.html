@@ -152,7 +152,7 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:14px}
     <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
     <p class="try" id="try">Try: <button type="button">lasso</button> <button type="button">SVM</button> <button type="button">leakage</button> <button type="button">confidence interval</button> <button type="button">dropout</button> <button type="button">PCA</button></p>
     <div class="entries" id="entries"></div>
-    <p class="legend">Each tag opens that week's lecture slides on Blackboard. Go to the slide number shown. It is the page number in the PDF, so it can differ by a few from the number printed on the slide.</p>
+    <p class="legend">Each tag opens that week's lecture slides (PDF) at the slide shown. The number is the PDF page, so it can differ by a few from the number printed on the slide.</p>
   </section>
 
   <section aria-labelledby="weeks">
@@ -380,7 +380,7 @@ var E = [
 ["unsup","PCA (principal component analysis)","pca principal components variance explained dimensionality reduction components 90% denoising","Finds the directions that hold the most variance. Uses: reduce dimensions (90% needed 83 of 784), visualise, extract features, denoise.",[[9,"13-20",1]],[[9,"Core"]]],
 ["unsup","t-SNE","tsne t-sne perplexity embedding visualisation 2d neighbours","Draws a 2D picture that keeps neighbours together. It has no components, so it cannot be used for supervised learning. Run PCA first, then t-SNE.",[[9,"21-22",1]],[[9,"Stretch"]]],
 ["unsup","Autoencoder","autoencoder encoder decoder bottleneck code latent hourglass reconstruction","Trained so the output equals the input through a narrow code. The code size sets how much is kept.",[[9,"24-25",1]],[[9,"Core"],[9,"Stretch"]]],
-["unsup","VAE and GAN (generating new data)","vae gan generative generator discriminator latent mode collapse variational","A VAE encodes a cloud rather than a point so you can sample new images. A GAN trains a generator against a discriminator and can suffer mode collapse.",[[9,"28-31",1]],[[9,"Challenge"]]],
+["unsup","VAE and GAN (generating new data)","vae gan generative generator discriminator latent mode collapse variational interpretable interpretability factors of variation disentangled","A VAE encodes a cloud rather than a point so you can sample new images. Different latent dimensions can encode interpretable factors of variation. A GAN trains a generator against a discriminator and can suffer mode collapse.",[[9,"28-31",1]],[[9,"Challenge"]]],
 ["unsup","Anomaly detection","anomaly novelty out-of-distribution outlier detection normal threshold flag","Learn what normal looks like, score how far a new item is, and flag it if it passes a threshold. Different detectors notice different changes.",[[9,"32-34",1]],[[9,"Core"]]],
 
 /* ---- TRUST AND INTERPRETABILITY ---- */
@@ -390,7 +390,7 @@ var E = [
 ["trust","Interpretability: global and local","interpretable explain why this patient global local explainability what the model uses","Global: which columns does the model use in general. Local: why was this patient flagged.",[[5,"26",1],[10,""]],[[5,"Stretch"]]],
 ["trust","Reading coefficients","coefficients plain english odds one sd up logistic effect size","Turn a coefficient into a plain change in probability: one standard deviation more glucose moved risk from 30% to 54%.",[[5,"27",1]],[[5,"Stretch"]]],
 ["trust","Feature importance and permutation importance","feature importance permutation importance random forest built-in shuffle column","Permutation importance shuffles one column and measures how much worse the model gets. Prefer it to the built-in version, which flatters every column.",[[5,"28",1]],[[5,"Stretch"]]],
-["trust","SHAP","shap shapley explain one prediction local explanation contribution base rate","Splits one patient's prediction into contributions from each column, and averaged over everyone gives a global ranking.",[[5,"29",1],[9,"18"]],[[5,"Stretch"]]],
+["trust","SHAP","shap shapley interpretable interpretability explain one prediction local explanation contribution base rate","Splits one patient's prediction into contributions from each column, and averaged over everyone gives a global ranking.",[[5,"29",1],[9,"18"]],[[5,"Stretch"]]],
 ["trust","A coefficient is not a cause","causation association correlation not causal zero coefficient unstable","The model saw an association in 768 people, nothing more. Correlated columns share weight, and a near-zero coefficient is not proof of irrelevance.",[[5,"30",1]],[]],
 ["trust","Responsible AI and harm from the wrong measure","responsible ethics bias fairness harm deployed hiring algorithm health","Real systems that optimised the wrong proxy. A model is judged by who is harmed when it is wrong, not only by its score.",[[3,"37",1],[1,"34"],[10,""]],[]],
 
