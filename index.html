@@ -133,7 +133,7 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:14px}
   <div class="top-actions">
     <a class="btn primary" href="https://blackboard.durham.ac.uk/ultra/courses/_73637_1/outline">Open the Blackboard course</a>
     <a class="btn" href="#weeks">Weeks, slides and workshops</a>
-    <a class="btn" href="https://rahelekafieh.github.io/engi4607-slides/Hamilton8_Student_Guide.pdf">Hamilton GPU guide (PDF)</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://rahelekafieh.github.io/engi4607-slides/Hamilton8_Student_Guide.pdf">Hamilton GPU guide (PDF)</a>
   </div>
 </header>
 
@@ -157,12 +157,12 @@ footer{padding:26px 0 56px;color:var(--muted);font-size:14px}
 
   <section aria-labelledby="weeks">
     <h2 id="weeks">Week by week</h2>
-    <p class="sub">Weeks 1 to 10 are released on the Friday before each session. Solutions are released the day after the workshop. Blackboard and Colab links need your Durham sign-in.</p>
+    <p class="sub">Weeks are released on the Friday before each session. Solutions are released the day after the workshop. Blackboard and Colab links need your Durham sign-in.</p>
     <div class="weeks" id="weekList"></div>
   </section>
 </main>
 
-<footer class="wrap">Built from the Blackboard course and the week 1 to 9 lecture slides. Week 10 slides are not in this page yet.</footer>
+<footer class="wrap">Built from the Blackboard course and the week 1 to 9 lecture slides.</footer>
 
 <script>
 var BB = "https://blackboard.durham.ac.uk/ultra/courses/_73637_1/document/";
@@ -263,16 +263,8 @@ var WEEKS = [
   tiers:[["Core","k-means on the clothes with no labels, the elbow and the silhouette, and why neither finds ten"],["Core also","PCA: how many components 90% needs, one image rebuilt from a few"],["Core also","an autoencoder with a 32-number code against PCA, then anomaly detection on the jackets"],["Stretch","the autoencoder at 2, 8, 32 and 128, and t-SNE on PCA components against raw pixels"],["Challenge","the VAE against the autoencoder, and skip connections on a segmentation task"]],
   links:[
    {k:"Slides", t:"Lecture slides (PDF)", u:pdfUrl(9), sm:"36 slides"},
-   {k:"Workshop", t:"Workshop", u:"https://colab.research.google.com/drive/12nRHXcMFrZESLJ-DxA5yhyKALNRbUuF9", cls:"ws"},
-   {k:"Solutions", t:"Solutions", u:"https://colab.research.google.com/drive/1Tzabdo4kEVI7w4_ZHUdyi2RksGRJe3E4#scrollTo=w9-001", cls:"sol"}
+   {k:"Workshop", t:"Workshop", u:"https://colab.research.google.com/drive/12nRHXcMFrZESLJ-DxA5yhyKALNRbUuF9", cls:"ws"}
   ]},
- {n:10, c:"var(--t-trust)", short:"Trust and responsible AI", title:"Trust, interpretability and responsible AI", data:"to be added",
-  sections:null, tiers:null,
-  links:[
-   {k:"Slides", t:"Lecture slides (PDF)", u:bb("_3762621_1")},
-   {k:"Workshop", t:"Workshop, link not set yet", off:true, cls:"ws"},
-   {k:"Solutions", t:"Solutions, link not set yet", off:true, cls:"sol"}
-  ]}
 ];
 
 /* ENTRIES: [group, term, search words, plain summary, refs [[week, pages, main?]], workshop [[week, tier]]] */
@@ -384,15 +376,15 @@ var E = [
 ["unsup","Anomaly detection","anomaly novelty out-of-distribution outlier detection normal threshold flag","Learn what normal looks like, score how far a new item is, and flag it if it passes a threshold. Different detectors notice different changes.",[[9,"32-34",1]],[[9,"Core"]]],
 
 /* ---- TRUST AND INTERPRETABILITY ---- */
-["trust","When to trust a model: five questions","trust deploy safe silently fails five questions responsible","Tested on unseen data? How sure are we of the score? Does it work somewhere new? What is it looking at? Who is harmed if it is wrong?",[[1,"34",1],[1,"3"],[10,""]],[]],
+["trust","When to trust a model: five questions","trust deploy safe silently fails five questions responsible","Tested on unseen data? How sure are we of the score? Does it work somewhere new? What is it looking at? Who is harmed if it is wrong?",[[1,"34",1],[1,"3"]],[]],
 ["trust","When machine learning is the right tool","good fit poor fit rules too complex formula already works few examples","Good fit: rules too complex to write, plenty of labelled examples. Poor fit: a known formula works, very few examples, nobody can check answers.",[[1,"13",1],[1,"11-12"]],[]],
 ["trust","Domain shift: does it work somewhere new","domain shift new site different dataset generalise external validation distribution shift","A model trained on one dataset may fail on data collected elsewhere. The same detector behaves differently at a site with another failure rate.",[[1,"34-35",1],[3,"16"],[5,"30"]],[]],
-["trust","Interpretability: global and local","interpretable explain why this patient global local explainability what the model uses","Global: which columns does the model use in general. Local: why was this patient flagged.",[[5,"26",1],[10,""]],[[5,"Stretch"]]],
+["trust","Interpretability: global and local","interpretable explain why this patient global local explainability what the model uses","Global: which columns does the model use in general. Local: why was this patient flagged.",[[5,"26",1]],[[5,"Stretch"]]],
 ["trust","Reading coefficients","coefficients plain english odds one sd up logistic effect size","Turn a coefficient into a plain change in probability: one standard deviation more glucose moved risk from 30% to 54%.",[[5,"27",1]],[[5,"Stretch"]]],
 ["trust","Feature importance and permutation importance","feature importance permutation importance random forest built-in shuffle column","Permutation importance shuffles one column and measures how much worse the model gets. Prefer it to the built-in version, which flatters every column.",[[5,"28",1]],[[5,"Stretch"]]],
 ["trust","SHAP","shap shapley interpretable interpretability explain one prediction local explanation contribution base rate","Splits one patient's prediction into contributions from each column, and averaged over everyone gives a global ranking.",[[5,"29",1],[9,"18"]],[[5,"Stretch"]]],
 ["trust","A coefficient is not a cause","causation association correlation not causal zero coefficient unstable","The model saw an association in 768 people, nothing more. Correlated columns share weight, and a near-zero coefficient is not proof of irrelevance.",[[5,"30",1]],[]],
-["trust","Responsible AI and harm from the wrong measure","responsible ethics bias fairness harm deployed hiring algorithm health","Real systems that optimised the wrong proxy. A model is judged by who is harmed when it is wrong, not only by its score.",[[3,"37",1],[1,"34"],[10,""]],[]],
+["trust","Responsible AI and harm from the wrong measure","responsible ethics bias fairness harm deployed hiring algorithm health","Real systems that optimised the wrong proxy. A model is judged by who is harmed when it is wrong, not only by its score.",[[3,"37",1],[1,"34"]],[]],
 
 /* ---- COURSE AND TOOLS ---- */
 ["tools","Using AI tools responsibly in the coursework","ai use declare chatgpt claude copilot box 4 critique ai suggestion allowed rules","Allowed: clearer writing and more efficient code. Box 4 asks you to critique one AI suggestion. Declare any use. Analysis, results and words are yours. Whoever uses the tool answers for the result.",[[1,"8",1],[1,"2"]],[]],
@@ -409,9 +401,8 @@ function pgLabel(p){ return p.indexOf("-")>-1 ? "slides "+p : "slide "+p; }
 
 function refHtml(r, grpColor){
   var w=r[0], p=r[1], main=r[2];
-  if(w===10) return '<a class="ref" style="--c:'+grpColor+'" href="#week-10" title="Week 10 slides are not in this page yet">Wk 10</a>';
   var lab = (w==="H" ? "Hamilton guide" : "Wk "+w)+(p ? " · "+pgLabel(p) : "");
-  return '<a class="ref'+(main?' main':'')+'" style="--c:'+grpColor+'" href="'+esc(pdfUrl(w,p))+'" title="Opens '+(w==="H"?'the Hamilton guide':'the week '+w+' slides')+' (PDF)'+(p?', opens at '+pgLabel(p):'')+'">'+esc(lab)+'</a>';
+  return '<a target="_blank" rel="noopener" class="ref'+(main?' main':'')+'" style="--c:'+grpColor+'" href="'+esc(pdfUrl(w,p))+'" title="Opens '+(w==="H"?'the Hamilton guide':'the week '+w+' slides')+' (PDF)'+(p?', opens at '+pgLabel(p):'')+'">'+esc(lab)+'</a>';
 }
 function wsHtml(x){
   var w=x[0], tier=x[1];
@@ -475,7 +466,7 @@ function renderWeeks(){
     var links = w.links.map(function(l){
       var small = l.sm ? '<small>'+esc(l.sm)+'</small>' : "";
       if(l.off) return '<div class="lk off '+(l.cls||"")+'"><span class="k">'+esc(l.k)+'</span>'+esc(l.t)+'</div>';
-      return '<a class="lk '+(l.cls||"")+'" href="'+esc(l.u)+'"><span class="k">'+esc(l.k)+'</span>'+esc(l.t)+small+'</a>';
+      return '<a class="lk '+(l.cls||"")+'" href="'+esc(l.u)+'"'+(/\.pdf/.test(l.u)?' target="_blank" rel="noopener"':'')+'><span class="k">'+esc(l.k)+'</span>'+esc(l.t)+small+'</a>';
     }).join("");
     return '<article class="week" id="week-'+w.n+'" style="--c:'+w.c+'">'
       + '<div class="wk-head"><div class="wk-num">Week '+w.n+'</div><h3 class="wk-title">'+esc(w.title)+'</h3><div class="wk-meta">Data: '+esc(w.data)+'</div></div>'
